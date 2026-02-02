@@ -1,0 +1,7 @@
+// Sumo Logic Query: Identify /api/data responses exceeding 3 seconds
+// Alert: Triggers if >5 occurrences within 10-minute window
+_sourceCategory=*/web/logs
+| where endpoint = "/api/data"
+| where response_time_ms > 3000
+| count by _timeslice(10m) as time_window
+| where _count > 5
